@@ -1,0 +1,35 @@
+[package]
+name = "gpui-video"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+gpui = { git = "https://github.com/zortax/zed.git", branch = "feature/wgpu-surface-element" }
+wgpu = { git = "https://github.com/zed-industries/wgpu.git", branch = "v29" }
+wgpu-hal = { git = "https://github.com/zed-industries/wgpu.git", branch = "v29", features = ["vulkan"] }
+wgpu-types = { git = "https://github.com/zed-industries/wgpu.git", branch = "v29" }
+ash = { version = "0.38", features = ["loaded"] }
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gstreamer-video = { version = "0.25", features = ["v1_18"] }
+gstreamer-allocators = "0.25"
+glib = "0.22"
+bytemuck = { version = "1", features = ["derive"] }
+flume = "0.12"
+libc = "0.2"
+libloading = { version = "0.8", optional = true }
+log = "0.4"
+url = "2"
+
+[dev-dependencies]
+env_logger = "0.11"
+gpui_platform = { git = "https://github.com/zortax/zed.git", branch = "feature/wgpu-surface-element", features = ["wayland"] }
+
+[features]
+default = []
+cuda = ["dep:libloading"]
+
+[[example]]
+name = "player"
+path = "examples/player.rs"
